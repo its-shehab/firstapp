@@ -1,0 +1,38 @@
+<div class="mb-4">
+  <div class="pt-4">
+    <app-star bg_color="bg-dark" class="text-dark">
+      <h2 class="text-uppercase text-center fs-1 fw-bolder">portfolio component</h2>
+    </app-star>
+    <div class="container">
+      <div class="row g-5">
+        @for (item of items; track $index) {
+        <div class="col-lg-4 col-md-6">
+          <div class="rounded-3 overflow-hidden position-relative">
+            <img class="w-100 rounded-3" [src]="item" alt="">
+            <div (click)="openImage(item)"
+              class="layer__ position-absolute start-0 w-100 top-0 h-100 d-flex justify-content-center align-items-center">
+              <i class="text-white fa-solid fa-plus fa-6x"></i>
+            </div>
+          </div>
+        </div>
+        }
+        @for (item of items; track $index) {
+        <div class="col-lg-4 col-md-6">
+          <div class="rounded-3 overflow-hidden position-relative">
+            <img class="w-100 rounded-3" [src]="item" alt="">
+            <div (click)="openImage(item)"
+              class="layer__ position-absolute start-0 w-100 top-0 h-100 d-flex justify-content-center align-items-center">
+              <i class="text-white fa-solid fa-plus fa-6x"></i>
+            </div>
+          </div>
+        </div>
+        }
+        @if(selectedImage){
+        <div class="lightbox" (click)="closeImage()">
+          <img [src]="selectedImage" alt="large view" (click)="$event.stopPropagation()">
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

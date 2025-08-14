@@ -1,0 +1,13 @@
+input.form-control:focus {
+  box-shadow: none;
+}
+
+label {
+  color: #1abc9c;
+  margin-bottom: 7px;
+  transition: .6s top;
+}
+
+.__top {
+  top: 40px !important;
+}
